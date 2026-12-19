@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plugged Club: pick your colors</title>
+<meta name="description" content="Pick your 5 favorite colorways for Plugged Club's braided EarPods covers. Takes 30 seconds.">
+<meta property="og:title" content="Plugged Club: pick your 5 colors">
+<meta property="og:description" content="Help pick the first drop. Tap 5, hit Send. Takes 30 seconds.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ecebe7;--ink:#111;--soft:#5c5b56;--card:#f7f6f3;--line:#d4d2cc;--hot:#ff4d2e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding-bottom:96px}
+.w{max-width:960px;margin:0 auto;padding:0 14px}
+header{padding:26px 0 14px}
+.brand{font:700 13px Inter,sans-serif;background:var(--ink);color:var(--bg);border-radius:99px;padding:4px 11px;display:inline-block}
+h1{font:clamp(34px,8vw,56px)/1 Anton,sans-serif;text-transform:uppercase;margin:12px 0 8px}
+.sub{color:var(--soft);margin:0;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:16px}
+.t{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:3px solid transparent;border-radius:14px;overflow:hidden;position:relative;outline-offset:2px}
+.t:focus-visible{outline:3px solid var(--hot)}
+.t .sw{height:76px}
+.t b{display:block;padding:8px 10px 10px;font:600 15px Inter,sans-serif}
+.t.on{border-color:var(--hot)}
+.t .n{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--hot);color:#fff;font:700 15px Inter,sans-serif;display:none;align-items:center;justify-content:center}
+.t.on .n{display:flex}
+.full .t:not(.on){opacity:.45}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.bar .w{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar span{font-weight:600}
+.go{all:unset;cursor:pointer;background:var(--hot);color:#fff;font:700 16px Inter,sans-serif;border-radius:99px;padding:14px 22px;min-height:20px}
+.go[disabled]{background:#555;cursor:default}
+.res{display:none}
+.done .res{display:block}.done .pick{display:none}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;margin:8px 0}
+.row .sw{height:26px;border-radius:8px}
+.row .track{background:var(--line);border-radius:99px;height:14px;overflow:hidden}
+.row .fill{background:var(--hot);height:100%;border-radius:99px}
+.row em{font-style:normal;font-weight:700;text-align:right}
+.row small{font-weight:600;font-size:14px;display:block;margin-top:2px}
+.card{background:var(--card);border-radius:16px;padding:16px;margin-top:16px}
+.mine{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.mine span{background:var(--ink);color:#fff;border-radius:99px;padding:3px 10px;font-size:14px}
+.err{color:#b3261e;font-weight:600}
+</style>
+</head>
+<body>
+<div class="w">
+ <header>
+  <span class="brand">Plugged Club</span>
+  <h1 class="pick">Pick your 5 favorite colors</h1>
+  <h1 class="res">Thanks! Here's what people picked</h1>
+  <p class="sub pick">Braided covers for wired EarPods. Tap the 5 you'd actually wear, then hit Send. Takes 30 seconds.</p>
+ </header>
+ <div class="pick"><div class="grid" id="grid"></div></div>
+ <div class="res">
+  <div class="card"><b>Your 5</b><div class="mine" id="mine"></div></div>
+  <div class="card"><b id="voters">Loading results…</b><div id="rows"></div></div>
+ </div>
+</div>
+<div class="bar pick"><div class="w"><span id="count">0 of 5 picked</span><button class="go" id="send" disabled>Pick 5</button></div></div>
+<script>
+{
+const C={cherry:"#C8102E",coral:"#FF6B5B",tangerine:"#FF8A00",butter:"#F6D776",lime:"#A8E10C",sage:"#9CB89A",olive:"#5B6B2F",forest:"#1F5E3B",aqua:"#4FC3C0",teal:"#0F7C80",sky:"#8EC9F0",blue:"#2F5DE0",navy:"#1B2545",lavender:"#B7A2E8",grape:"#6B3FA0",bubblegum:"#FF6FAE",blush:"#F4BFC9",black:"#151515",charcoal:"#4A4D52",stone:"#A7A9AC",white:"#FAFAFA",cream:"#F2E8D5",tan:"#C4A57A",mocha:"#6F4E37",gold:"#C9A646",silver:"#BFC3C7",mint:"#9FE2BF",peach:"#FFB38A",rust:"#B5532B",burgundy:"#7A1E3A",mustard:"#D9A520",denim:"#4A6FA5"};
+const CW=[
+ ["Lagoon","aqua teal sky white"],["Midnight","black charcoal stone silver"],["Clean","white white white silver"],["Campfire","teal tangerine olive cream"],["Sorbet","bubblegum butter sky lavender"],
+ ["Rainbow Pop","cherry butter lime blue"],["Trailhead","olive tan mocha cream"],["Varsity","navy cherry white"],["Berry Crush","grape bubblegum teal white"],["Golden Hour","tangerine coral butter gold"],
+ ["Volt","black lime blue"],["Riptide","aqua navy white"],["Cotton Candy","blush sky white"],["Matcha","sage cream butter"],["Cherry Cola","cherry mocha cream"],
+ ["Chrome","silver stone white sky"],["Cloud","white cream stone"],["Lilac","lavender blush white"],["Dusk","coral grape tangerine navy"],["Isla","teal butter coral white"],
+ ["Evergreen","forest olive black"],["Afterparty","black bubblegum lime"],["Deep End","navy blue teal"],["Ember","black tangerine coral"],["Strawberry Milk","bubblegum blush white"],
+ ["Mesa","tan coral cream mocha"],["Seafoam","aqua mint white"],["Peach Fizz","peach butter blush"],["Ube","grape lavender cream"],["Mint Chip","mint mocha white"],
+ ["Terracotta","rust tan cream"],["Merlot","burgundy blush cream"],["Mustard","mustard olive cream"],["Denim","denim sky white"],["Hive","black butter"],
+ ["Flamingo","bubblegum coral white"],["Glacier","sky white silver"],["Smoke","charcoal stone white"],["Lava","cherry tangerine black"],["Jungle","forest lime black"],
+ ["Cocoa","mocha tan cream"],["Royal","navy gold white"],["Watermelon","coral mint forest"],["Citrus","lime tangerine butter"],["Grape Soda","grape lavender lime"],
+ ["Holo","lavender sky blush silver"],["Vinyl","mustard rust mocha cream"],["Highlighter","lime bubblegum blue butter"],["Storm","navy charcoal silver"],["Rose Gold","blush gold cream"]
+].map(([n,c])=>[n,c.split(" ").map(k=>C[k])]);
+const API="https://script.google.com/macros/s/AKfycbwpPZcQNnD6YvOoMv-9c9VzvySH6vJLyw4xtXIqS01m5eqCGRruQjsnrY-mRWQZdo9B/exec";
+const call=body=>fetch(body?API:API+"?api=results",body?{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)}:{}).then(r=>r.json()).then(d=>{if(d.error)throw new Error(d.error);return d});
+const MAX=5,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const braid=cols=>{let s=[],p=0;cols.forEach(c=>{s.push(`${c} ${p}px ${p+7}px`);p+=7});const g=a=>`repeating-linear-gradient(${a}deg,${s.join(",")})`;return `background:${g(60)} top/100% 50% no-repeat,${g(-60)} bottom/100% 50% no-repeat`};
+const byName=Object.fromEntries(CW.map(c=>[c[0],c[1]]));
+let picks=[];
+$("grid").innerHTML=CW.map((c,i)=>`<button class="t" data-i="${i}" aria-pressed="false"><div class="sw" style="${braid(c[1])}"></div><b>${esc(c[0])}</b><span class="n"></span></button>`).join("");
+const paint=()=>{document.querySelectorAll(".t").forEach(t=>{const k=picks.indexOf(CW[t.dataset.i][0]);t.classList.toggle("on",k>=0);t.setAttribute("aria-pressed",k>=0);t.querySelector(".n").textContent=k>=0?k+1:""});$("grid").classList.toggle("full",picks.length>=MAX);$("count").textContent=picks.length+" of 5 picked";const s=$("send");s.disabled=picks.length<MAX;s.textContent=picks.length<MAX?`Pick ${MAX-picks.length} more`:"Send my 5"};
+$("grid").addEventListener("click",e=>{const t=e.target.closest(".t");if(!t)return;const n=CW[t.dataset.i][0],k=picks.indexOf(n);if(k>=0)picks.splice(k,1);else if(picks.length<MAX)picks.push(n);paint()});
+const showResults=(r,mine)=>{document.body.classList.add("done");scrollTo(0,0);$("mine").innerHTML=mine.map(n=>`<span>${esc(n)}</span>`).join("");const list=Object.entries(r.counts).sort((a,b)=>b[1]-a[1]).slice(0,15);const top=list.length?list[0][1]:1;$("voters").textContent=r.voters+(r.voters===1?" person has":" people have")+" voted so far";$("rows").innerHTML=list.map(([n,v])=>`<div class="row"><div><div class="sw" style="${braid(byName[n]||["#ccc"])}"></div><small>${esc(n)}</small></div><div class="track"><div class="fill" style="width:${v/top*100}%"></div></div><em>${v}</em></div>`).join("")};
+const fail=()=>{$("send").disabled=false;$("send").textContent="Try again";$("count").innerHTML='<span class="err">Didn\'t send. Check your connection.</span>'};
+$("send").addEventListener("click",()=>{if(picks.length<MAX)return;$("send").disabled=true;$("send").textContent="Sending…";call({picks}).then(r=>{try{localStorage.setItem("pc-voted",JSON.stringify(picks))}catch(e){}showResults(r,picks)},fail)});
+let prior=null;try{prior=JSON.parse(localStorage.getItem("pc-voted"))}catch(e){}
+if(Array.isArray(prior)&&prior.length){document.body.classList.add("done");$("mine").innerHTML=prior.map(n=>`<span>${esc(n)}</span>`).join("");call().then(r=>showResults(r,prior),()=>{$("voters").textContent="Couldn't load results. Refresh to try again."})}
+paint();
+}
+</script>
+</body>
+</html>
